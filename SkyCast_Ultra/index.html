@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827">
+<title>SkyCast Ultra — Intelligent Weather</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="orb orb-a"></div><div class="orb orb-b"></div>
+<main class="shell">
+<header class="topbar"><a class="brand" href="#"><b>✦</b> skycast<span>ultra</span></a><div class="actions">
+<button id="refreshBtn" class="soft-btn" title="Refresh weather">↻ <span>Refresh</span></button>
+<button id="unitBtn" class="soft-btn">°C / °F</button><button id="themeBtn" class="soft-btn" title="Toggle theme">☼</button>
+<button id="locationBtn" class="soft-btn">◎ <span>My location</span></button></div></header>
+<section class="hero"><div><p class="eyebrow">YOUR PERSONAL WEATHER INTELLIGENCE</p><h1>Stay one step<br><em>ahead of the weather.</em></h1><p class="muted">Live conditions, smart insights and forecasts that help you plan better.</p></div>
+<form id="searchForm" class="search"><span>⌕</span><input id="cityInput" placeholder="Search city or place..." autocomplete="off" aria-label="Search city"><button>Explore ↗</button><div id="suggestions" class="suggestions"></div></form></section>
+<div class="status"><i></i><span id="statusText">Connecting to weather services…</span><span id="lastUpdated"></span></div><div id="error" class="error" hidden></div>
+<section class="main-grid">
+<article class="panel current"><div class="row between"><div><p class="label">CURRENT CONDITIONS</p><h2 id="city">Ambasamudram</h2><p id="region" class="muted small">Tamil Nadu, India</p></div><button id="favBtn" class="star">☆</button></div>
+<div class="current-weather"><div class="big-icon" id="icon">☀</div><div><div class="big-temp" id="temp">--°</div><div id="description" class="condition">Loading weather…</div></div></div>
+<div class="feels">Feels like <b id="feels">--°</b><span id="hiLo">H: --° · L: --°</span></div>
+<div class="sun-times"><div>🌅 <span>Sunrise</span><b id="sunrise">--:--</b></div><div class="sun-line"><i></i></div><div>🌇 <span>Sunset</span><b id="sunset">--:--</b></div></div>
+<div class="local-time"><span id="date">--</span><b id="clock">--:--</b></div></article>
+<div class="metric-grid">
+<div class="metric"><span>Humidity <i>％</i></span><b id="humidity">--%</b><small id="humidityText">Moisture in the air</small><div class="bar"><i id="humidityBar"></i></div></div>
+<div class="metric"><span>Wind speed <i>≋</i></span><b id="wind">--</b><small id="windText">Wind direction</small></div>
+<div class="metric"><span>UV index <i>☼</i></span><b id="uv">--</b><small id="uvText">Exposure level</small><div class="bar"><i id="uvBar"></i></div></div>
+<div class="metric"><span>Visibility <i>◌</i></span><b id="visibility">-- km</b><small>Horizontal visibility</small></div>
+<div class="metric"><span>Pressure <i>⌁</i></span><b id="pressure">-- hPa</b><small>Sea-level conditions</small></div>
+<div class="metric"><span>Cloud cover <i>☁</i></span><b id="cloud">--%</b><small>Sky coverage</small></div>
+</div></section>
+<section class="insights-grid"><article class="panel insight"><p class="label">SKYCAST SMART INSIGHT</p><h3 id="insightTitle">Preparing your weather briefing…</h3><p id="insightText" class="muted">We are analysing the latest conditions.</p><div class="tip" id="tip">✦ Personalised advice will appear here.</div></article>
+<article class="panel insight air"><div class="row between"><div><p class="label">AIR QUALITY</p><h3 id="aqiLabel">Checking air quality…</h3></div><div class="aqi-score" id="aqi">--</div></div><div class="aqi-scale"><i></i></div><p class="muted small" id="aqiText">Air quality index (European AQI)</p><div class="pollutants"><div><small>PM2.5</small><b id="pm25">--</b></div><div><small>PM10</small><b id="pm10">--</b></div><div><small>NO₂</small><b id="no2">--</b></div><div><small>O₃</small><b id="o3">--</b></div></div></article></section>
+<section class="panel chart-panel"><div class="section-head"><div><p class="label">TEMPERATURE TREND</p><h2>Next 24 hours</h2></div><span class="muted small">Hourly temperature & rain probability</span></div><div class="chart-wrap"><canvas id="hourChart"></canvas></div></section>
+<section class="forecast-section"><div class="section-head"><div><p class="label">PLAN YOUR WEEK</p><h2>5-day forecast</h2></div><span class="muted small">Daily highs and lows</span></div><div id="forecast" class="forecast"></div></section>
+<section class="bottom-grid"><article class="panel"><div class="section-head"><div><p class="label">YOUR PLACES</p><h2>Saved locations</h2></div><span class="muted small">Stored on this device</span></div><div id="favorites" class="chips"><p class="muted small">Tap ☆ on a city to save it.</p></div></article>
+<article class="panel compare"><div class="section-head"><div><p class="label">CITY COMPARISON</p><h2>Compare weather</h2></div></div><div class="compare-controls"><input id="compareInput" placeholder="Add a city…"><button id="compareAdd">Add</button></div><div id="compareList" class="compare-list"><p class="muted small">Add up to 3 cities to compare temperatures.</p></div></article></section>
+<footer><b>✦ skycast ultra</b><span>Powered by Open-Meteo · Free weather data · No API key</span></footer>
+</main><script src="app.js"></script></body></html>
